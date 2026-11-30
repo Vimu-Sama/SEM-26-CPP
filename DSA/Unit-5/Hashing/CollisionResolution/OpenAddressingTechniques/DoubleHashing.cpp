@@ -1,4 +1,6 @@
 #include<iostream>
+#include<numeric>
+
 using namespace std;
 
 class HashTable{
@@ -20,7 +22,18 @@ class HashTable{
         }
 
         int secondHashFunction(int key){
-            return 1+(key%(size-1)) ;
+            int index = 1+(key%(size-1)) ;
+            //below code ensures that
+            //gcd(index, size)==1
+            while(gcd(index, size)!=1){
+                index++ ;
+                if(index==size){
+                    index = 1;
+                    break ;
+                }
+            }
+            cout<<key<<"-"<<index<<endl ;
+            return index ;
         }
 
 
