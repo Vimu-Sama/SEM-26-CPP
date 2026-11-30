@@ -52,10 +52,15 @@ class HashTable{
                 return -1 ;
             } else {    //if elements are present on same index
                 Node *temp = ar[index] ;
-                while(temp->next!=nullptr && temp->val!= key){
+                while(temp!=nullptr && temp->val!= key){
                     temp=temp->next ;
                 }
-                return temp->val ;
+                if(temp!=nullptr){
+                    return index ;
+                } else {
+                    cout<<"Element not found!" ;
+                    return -1 ;
+                }
             } 
         }
 
