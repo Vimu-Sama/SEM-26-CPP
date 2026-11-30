@@ -23,6 +23,9 @@ class HashTable{
 
         int secondHashFunction(int key){
             int index = 1+(key%(size-1)) ;
+            //below code ensures that
+            //generated index and table size are coprime
+            //so that we are sure that every node is visited
             while(gcd(index, size)!=1){
                 index++ ;
                 if(index==size){
