@@ -23,8 +23,6 @@ class HashTable{
 
         int secondHashFunction(int key){
             int index = 1+(key%(size-1)) ;
-            //below code ensures that
-            //gcd(index, size)==1
             while(gcd(index, size)!=1){
                 index++ ;
                 if(index==size){
@@ -32,7 +30,6 @@ class HashTable{
                     break ;
                 }
             }
-            cout<<key<<"-"<<index<<endl ;
             return index ;
         }
 
